@@ -28,8 +28,7 @@
       instagram: 'https://www.instagram.com/jpmagoterapeuta/',
       youtube: 'https://www.youtube.com/@Jo%C3%A3oPalmaMagoTerapeuta',
       tiktok: 'https://www.tiktok.com/@jpmagoterapeuta6',
-      facebookPro: 'https://www.facebook.com/profile.php?id=61582059104749',
-      facebookPersonal: 'https://www.facebook.com/joaohenrique.goveia'
+      facebookPro: 'https://www.facebook.com/profile.php?id=61582059104749'
     }
   });
 
