@@ -273,5 +273,38 @@
     "channel": "Conexão Energética PodCast",
     "channelUrl": "https://www.youtube.com/@Conex%C3%A3oEnerg%C3%A9ticaPodCast",
     "status": "ok"
+  },
+  {
+    "index": 26,
+    "id": "YIcxHVX--Bo",
+    "url": "https://youtu.be/YIcxHVX--Bo",
+    "watchUrl": "https://www.youtube.com/watch?v=YIcxHVX--Bo",
+    "thumbnail": "https://i.ytimg.com/vi/YIcxHVX--Bo/hqdefault.jpg",
+    "title": "PROGRAMA PONTO DE CONEXÃO Reflexões para 2026 com João Palma - 06 07 26",
+    "channel": "ConectaiTV",
+    "channelUrl": "https://www.youtube.com/@conectaitv",
+    "status": "ok"
+  },
+  {
+    "index": 27,
+    "id": "v-cKqDfDjSI",
+    "url": "https://youtu.be/v-cKqDfDjSI",
+    "watchUrl": "https://www.youtube.com/watch?v=v-cKqDfDjSI",
+    "thumbnail": "https://i.ytimg.com/vi/v-cKqDfDjSI/hqdefault.jpg",
+    "title": "PROGRAMA PONTO DE CONEXÃO - João Palma: “Como a terapia transforma o olhar sobre a vida\" - 11.11.25",
+    "channel": "ConectaiTV",
+    "channelUrl": "https://www.youtube.com/@conectaitv",
+    "status": "ok"
+  },
+  {
+    "index": 28,
+    "id": "AFFZBwOdWSs",
+    "url": "https://youtu.be/AFFZBwOdWSs",
+    "watchUrl": "https://www.youtube.com/watch?v=AFFZBwOdWSs",
+    "thumbnail": "https://i.ytimg.com/vi/AFFZBwOdWSs/hqdefault.jpg",
+    "title": "PROGRAMA PONTO DE CONEXÃO - Vazio existencial: João Palma -  09 06 26.",
+    "channel": "ConectaiTV",
+    "channelUrl": "https://www.youtube.com/@conectaitv",
+    "status": "ok"
   }
 ]

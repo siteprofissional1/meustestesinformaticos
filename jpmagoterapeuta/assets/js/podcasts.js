@@ -1,8 +1,8 @@
 /**
  * ============================================================================
  * JP MAGO & TERAPEUTA — INTERATIVIDADE DA PÁGINA DE PODCASTS (/podcasts/)
- * Filtra em tempo real por texto ou canal os 25 episódios já presentes no HTML.
- * O HTML inicial já contém todos os títulos e links para SEO e acessibilidade.
+ * Filtra em tempo real por tema, título ou nome do podcast os episódios já
+ * presentes no HTML inicial (mantendo acessibilidade e SEO nativos).
  * ============================================================================
  */
 
@@ -11,30 +11,11 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     var searchInput = document.getElementById('podcastSearch');
-    var channelSelect = document.getElementById('podcastChannelFilter');
     var cards = Array.prototype.slice.call(document.querySelectorAll('#podcastCatalog .video-card'));
     var countEl = document.getElementById('podcastCount');
     var emptyEl = document.getElementById('podcastEmptyState');
 
     if (!cards.length) return;
-
-    // Popula lista de canais dinamicamente com base nos cards renderizados
-    if (channelSelect) {
-      var channelsMap = {};
-      cards.forEach(function (card) {
-        var ch = card.getAttribute('data-channel');
-        if (ch) channelsMap[ch] = (channelsMap[ch] || 0) + 1;
-      });
-
-      Object.keys(channelsMap)
-        .sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); })
-        .forEach(function (ch) {
-          var opt = document.createElement('option');
-          opt.value = ch;
-          opt.textContent = ch + ' (' + channelsMap[ch] + ')';
-          channelSelect.appendChild(opt);
-        });
-    }
 
     function normalizeText(str) {
       return (str || '')
@@ -43,19 +24,14 @@
         .replace(/[\u0300-\u036f]/g, '');
     }
 
-    function applyFilters() {
+    function applyFilter() {
       var query = normalizeText(searchInput ? searchInput.value.trim() : '');
-      var selectedChannel = channelSelect ? channelSelect.value : 'all';
       var visibleCount = 0;
 
       cards.forEach(function (card) {
         var title = normalizeText(card.getAttribute('data-title'));
-        var channel = card.getAttribute('data-channel') || '';
-        var channelNorm = normalizeText(channel);
-
-        var matchesQuery = !query || title.indexOf(query) !== -1 || channelNorm.indexOf(query) !== -1;
-        var matchesChannel = selectedChannel === 'all' || channel === selectedChannel;
-        var shouldShow = matchesQuery && matchesChannel;
+        var channel = normalizeText(card.getAttribute('data-channel'));
+        var shouldShow = !query || title.indexOf(query) !== -1 || channel.indexOf(query) !== -1;
 
         card.hidden = !shouldShow;
         if (shouldShow) visibleCount += 1;
@@ -64,8 +40,8 @@
       if (countEl) {
         countEl.textContent =
           visibleCount === cards.length
-            ? 'Exibindo todos os ' + cards.length + ' episódios'
-            : 'Exibindo ' + visibleCount + ' de ' + cards.length + ' episódios';
+            ? cards.length + ' episódios'
+            : visibleCount + ' de ' + cards.length + ' episódios';
       }
 
       if (emptyEl) {
@@ -74,14 +50,10 @@
     }
 
     if (searchInput) {
-      searchInput.addEventListener('input', applyFilters);
+      searchInput.addEventListener('input', applyFilter);
     }
 
-    if (channelSelect) {
-      channelSelect.addEventListener('change', applyFilters);
-    }
-
-    // Botão "Assistir aqui" abaixo de cada card ativa a fachada do respectivo vídeo
+    // Botão "Reproduzir aqui" ativa a fachada leve do respectivo vídeo
     document.querySelectorAll('.video-play-link[data-target-video]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var card = btn.closest('.video-card, .podcast-card');
@@ -91,6 +63,6 @@
       });
     });
 
-    applyFilters();
+    applyFilter();
   });
 })();
